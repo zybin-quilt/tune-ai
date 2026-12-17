@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>同频 TUNE · 16型人格的 AI 使用体质处方</title>
+<style>
+:root{
+  --bg:#0b0f16; --surface:#131a24; --surface2:#1a2330; --surface3:#202b3a;
+  --border:#263243; --border2:#324156;
+  --text:#e8edf4; --muted:#8a97a8; --muted2:#5f6c7d;
+  --accent:#4fd1c5; --accent-dim:rgba(79,209,197,.12);
+  --purple:#a78bfa; --purple-dim:rgba(167,139,250,.12);
+  --amber:#f6ad55; --amber-dim:rgba(246,173,85,.12);
+  --radius:14px; --radius-s:9px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  --mono:'SF Mono',Consolas,'Liberation Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,15,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:.3px}
+.brand-mark{width:30px;height:30px;border:1.5px solid var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:15px}
+.brand em{font-style:normal;color:var(--muted);font-weight:400;font-size:13px;margin-left:2px}
+.nav-links{display:flex;gap:20px;font-size:13px;color:var(--muted)}
+.nav-links a{text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* hero */
+header{padding:76px 0 60px;position:relative;overflow:hidden}
+header::before{content:'';position:absolute;top:-140px;right:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--accent-dim),transparent 68%);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--accent);border:1px solid var(--border2);border-radius:100px;padding:5px 14px;margin-bottom:22px;letter-spacing:.4px}
+.hero-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+h1{font-size:46px;line-height:1.18;letter-spacing:-1.2px;font-weight:600;max-width:760px}
+h1 .hl{color:var(--accent)}
+.sub{font-size:17px;color:var(--muted);margin-top:20px;max-width:620px}
+.flip{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:38px;max-width:760px}
+.flip-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px}
+.flip-card.old{opacity:.72}
+.flip-card.new{border-color:var(--accent);background:linear-gradient(180deg,var(--accent-dim),var(--surface) 60%)}
+.flip-kicker{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
+.flip-card.new .flip-kicker{color:var(--accent)}
+.flip-title{font-size:16px;font-weight:600}
+.flip-desc{font-size:13px;color:var(--muted);margin-top:6px}
+.flip-arrow{color:var(--accent);font-size:24px}
+
+/* section */
+section{padding:56px 0;border-top:1px solid var(--border)}
+.sec-head{margin-bottom:30px}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--accent)}
+h2{font-size:27px;font-weight:600;letter-spacing:-.5px;margin-top:6px}
+.sec-sub{color:var(--muted);margin-top:8px;font-size:14px;max-width:660px}
+
+/* type grid */
+.type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.type-btn{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:14px 12px;cursor:pointer;text-align:left;transition:.18s;color:var(--text);font-family:inherit}
+.type-btn:hover{border-color:var(--border2);transform:translateY(-2px)}
+.type-btn.on{border-color:var(--accent);background:var(--accent-dim);box-shadow:0 0 0 1px var(--accent-dim)}
+.type-code{font-family:var(--mono);font-size:15px;font-weight:600;letter-spacing:.5px}
+.type-name{font-size:11px;color:var(--muted);margin-top:3px}
+.type-btn.on .type-code{color:var(--accent)}
+
+/* sliders */
+.profile-head{display:flex;align-items:center;justify-content:space-between;margin-top:28px;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.profile-head .lbl{font-size:13px;color:var(--muted)}
+.profile-head .lbl b{color:var(--text);font-weight:600}
+.ghost-btn{background:transparent;border:1px solid var(--border2);color:var(--muted);border-radius:8px;padding:6px 13px;font-size:12px;cursor:pointer;font-family:inherit;transition:.18s}
+.ghost-btn:hover{color:var(--accent);border-color:var(--accent)}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:20px 34px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 28px}
+.slider-row label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:9px}
+.slider-row .lo{color:var(--muted)}
+.slider-row .hi{color:var(--muted)}
+.slider-row .axis{color:var(--text);font-weight:500}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:var(--surface3);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--accent);cursor:pointer}
+
+.actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.primary-btn{background:var(--accent);color:#08110f;border:none;border-radius:9px;padding:12px 26px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.18s}
+.primary-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+/* prescription */
+#rxSection{display:none}
+.rx-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden}
+.rx-top{padding:26px 30px;background:linear-gradient(135deg,var(--accent-dim),transparent 55%);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.rx-code{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:1px}
+.rx-mood{font-size:23px;font-weight:600;margin-top:8px;letter-spacing:-.3px}
+.rx-oneline{color:var(--muted);font-size:14px;margin-top:8px;max-width:640px}
+.rx-badge{font-size:11px;border:1px solid var(--border2);border-radius:100px;padding:5px 12px;color:var(--muted);white-space:nowrap}
+.rx-body{padding:8px 30px 30px}
+.rx-block{padding:22px 0;border-bottom:1px solid var(--border)}
+.rx-block:last-child{border-bottom:none;padding-bottom:0}
+.rx-block h3{font-size:13px;letter-spacing:.5px;color:var(--accent);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.rx-block h3 .n{font-family:var(--mono);font-size:11px;color:var(--muted2)}
+.rule-list{display:grid;gap:10px}
+.rule{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:start;font-size:13.5px}
+.rule .dim{color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.rule .dim .v{color:var(--purple);font-size:12px}
+.rule .txt{color:var(--text)}
+.tri{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tri-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-s);padding:15px 17px}
+.tri-box.good{border-left:2px solid var(--accent)}
+.tri-box.bad{border-left:2px solid var(--amber)}
+.tri-box .t{font-size:11px;color:var(--muted);margin-bottom:7px;letter-spacing:.4px}
+.tri-box.good .t{color:var(--accent)}
+.tri-box.bad .t{color:var(--amber)}
+.fail-row{display:grid;grid-template-columns:112px 1fr;gap:16px;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--border)}
+.fail-row:last-child{border-bottom:none}
+.fail-row .sig{color:var(--amber)}
+.fail-row .fix{color:var(--muted)}
+.fail-row .fix b{color:var(--text);font-weight:500}
+
+/* rewriter */
+.rw-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rw-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;display:flex;flex-direction:column}
+.rw-panel.out{border-color:var(--border2)}
+.rw-label{font-size:12px;color:var(--muted);margin-bottom:12px;display:flex;justify-content:space-between}
+textarea{width:100%;min-height:150px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-s);color:var(--text);padding:14px 16px;font-family:inherit;font-size:14px;line-height:1.7;resize:vertical;outline:none;transition:.18s}
+textarea:focus{border-color:var(--accent)}
+.rw-out{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-s);padding:14px 16px;min-height:150px;font-size:13.5px;line-height:1.75;white-space:pre-wrap;color:var(--text);font-family:var(--mono)}
+.rw-out .ph{color:var(--muted2);font-family:var(--font)}
+.rw-panel .primary-btn{align-self:flex-start;margin-top:14px}
+.rw-foot{margin-top:16px;display:flex;gap:10px;align-items:center}
+.copy-btn{background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:8px 16px;font-size:12px;cursor:pointer;font-family:inherit;transition:.18s}
+.copy-btn:hover{background:var(--accent-dim)}
+.hint{font-size:12px;color:var(--muted2)}
+
+/* footer */
+footer{padding:40px 0 60px;border-top:1px solid var(--border);color:var(--muted2);font-size:12px}
+.foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-brand{color:var(--text);font-weight:600;font-size:14px}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface3);border:1px solid var(--accent);color:var(--text);padding:11px 22px;border-radius:100px;font-size:13px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:780px){
+  h1{font-size:34px}
+  .type-grid{grid-template-columns:repeat(2,1fr)}
+  .sliders,.rw-grid,.tri{grid-template-columns:1fr}
+  .flip{grid-template-columns:1fr}
+  .flip-arrow{transform:rotate(90deg);justify-self:center}
+  .rule,.fail-row{grid-template-columns:1fr;gap:4px}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand"><span class="brand-mark">≈</span>同频 <em>TUNE</em></div>
+    <div class="nav-links">
+      <a href="#detect">体质检测</a>
+      <a href="#rxSection">我的处方</a>
+      <a href="#rewrite">Prompt 改写器</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="hero-tag"><span class="dot"></span> 一个反向的 MBTI × AI 工具</div>
+    <h1>别迁就 AI，<br><span class="hl">让 AI 对上你的频率。</span></h1>
+    <p class="sub">市面上所有工具都在教「AI 怎么扮演某个人格」。同频做相反的事——测出你用 AI 的<strong>体质</strong>，生成一张<strong>使用处方</strong>，让 AI 按你舒服的方式来。</p>
+    <div class="flip">
+      <div class="flip-card old">
+        <div class="flip-kicker">别人在做</div>
+        <div class="flip-title">AI 人格切换</div>
+        <div class="flip-desc">让 AI 变成 INTJ / ENFP……改的是 AI 的输出侧。红海，且被学术界批为刻板印象。</div>
+      </div>
+      <div class="flip-arrow">→</div>
+      <div class="flip-card new">
+        <div class="flip-kicker">同频在做</div>
+        <div class="flip-title">用户使用体质</div>
+        <div class="flip-desc">测你怎么用 AI 最舒服，生成可执行的处方与 Prompt。改的是你的输入侧。空白地带。</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="detect">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 / 体质检测</div>
+      <h2>先选你的类型，再亲手校准</h2>
+      <p class="sec-sub">MBTI 只是<strong>默认值，不是判决书</strong>。学术界批评它把人切成两端——所以我们把决定权交还给你：选完类型后，五个维度都能自己拖。</p>
+    </div>
+
+    <div class="type-grid" id="typeGrid"></div>
+
+    <div class="profile-head">
+      <div class="lbl">当前体质：<b id="curTypeLabel">INTJ · 建筑师</b> <span style="color:var(--muted2)">（拖动下面五个维度可微调）</span></div>
+      <button class="ghost-btn" id="resetBtn">↺ 恢复该类型默认</button>
+    </div>
+
+    <div class="sliders" id="sliders"></div>
+
+    <div class="actions">
+      <button class="primary-btn" id="genBtn">生成我的使用处方 →</button>
+    </div>
+  </div>
+</section>
+
+<section id="rxSection">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 / 使用体质处方</div>
+      <h2>你的「舒适」，现在有了说明书</h2>
+      <p class="sec-sub">每张处方三件套：<strong>体质画像 + 舒适设定 + 失效信号</strong>。最后一项最关键——它告诉你这条规则什么时候会失灵，让你带着仪表盘开车，而不是被一套人设框住。</p>
+    </div>
+    <div class="rx-card">
+      <div class="rx-top">
+        <div>
+          <div class="rx-code" id="rxCode">INTJ · BUILDERS</div>
+          <div class="rx-mood" id="rxMood">运筹型 · 先看 chessboard</div>
+          <div class="rx-oneline" id="rxOne">你最舒服的用法：先给原则与终局，再谈细节。你最难受的是 AI 铺垫半天不入正题。</div>
+        </div>
+        <div class="rx-badge" id="rxBadge">非诊断 · 可随时手调</div>
+      </div>
+      <div class="rx-body">
+        <div class="rx-block">
+          <h3><span class="n">A</span> 你的舒适设定</h3>
+          <div class="rule-list" id="ruleList"></div>
+        </div>
+        <div class="rx-block">
+          <h3><span class="n">B</span> 开局怎么说 / 最怕什么</h3>
+          <div class="tri">
+            <div class="tri-box good"><div class="t">最舒服的开局</div><div id="bestOpen"></div></div>
+            <div class="tri-box bad"><div class="t">最难受的雷区</div><div id="worstCase"></div></div>
+          </div>
+        </div>
+        <div class="rx-block">
+          <h3><span class="n">C</span> 失效信号（这条规则什么时候不灵了）</h3>
+          <div id="failList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="rewrite">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 / Prompt 改写器 · 核心工具</div>
+      <h2>把一句大白话，翻译成你的专属指令</h2>
+      <p class="sec-sub">攻略不该是静态文档。输入你想让 AI 做的事，改写器会按你的五个维度，自动补全成一段结构化的 Prompt——这是别人没有的东西。</p>
+    </div>
+    <div class="rw-grid">
+      <div class="rw-panel">
+        <div class="rw-label"><span>你想让 AI 做什么（大白话即可）</span><span id="rwProfileTag">基于 INTJ 体质</span></div>
+        <textarea id="rwInput" placeholder="例如：帮我写一个周末去成都的旅行计划&#10;例如：我代码报错了，帮我看看&#10;例如：给我讲讲什么是区块链"></textarea>
+        <button class="primary-btn" id="rwBtn">按我的体质改写 →</button>
+      </div>
+      <div class="rw-panel out">
+        <div class="rw-label"><span>改写后的 Prompt</span><span>可直接复制给任意 AI</span></div>
+        <div class="rw-out" id="rwOut"><span class="ph">改写结果会显示在这里……</span></div>
+        <div class="rw-foot">
+          <button class="copy-btn" id="copyRw">复制这段 Prompt</button>
+          <span class="hint">适配 ChatGPT / Claude / 豆包 / 任意模型</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-brand">同频 TUNE</div>
+      <div>16 型人格的 AI 使用体质处方 · 非 MBTI 官方测评，非心理诊断</div>
+    </div>
+    <div>一个反向的 MBTI × AI 实验 · 2026</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+/* ---------- 数据：16型 → 5维默认值 ----------
+   维度 score 0..100：
+   granularity 0=框架先行 100=例子先行
+   density     0=一句话结论 100=完整推演
+   posture     0=执行指令   100=思考搭子
+   tempo       0=先发散选项 100=直接唯一解
+   warmth      0=直给不客气 100=先接住情绪
+*/
+const TYPES = {
+  INTJ:{name:'建筑师',colors:'NT · 分析家',v:[5,78,28,78,18],mood:'运筹型 · 先看棋盘',one:'你最舒服的用法：先给原则与终局，再谈细节。你最难受的是 AI 铺垫半天不入正题。',best:'「先给我结论和底层框架，再展开。不用安慰我，直接说。」',worst:'AI 先讲一大段情绪铺垫、列五个选项让你挑、还反复问「你确定吗」。'},
+  INTP:{name:'逻辑学家',colors:'NT · 分析家',v:[12,88,72,22,28],mood:'溯源型 · 先追到底层',one:'你最舒服的用法：把原理讲透，允许你反问和跑题。你最难受的是 AI 只给结论不给为什么。',best:'「先讲清楚底层原理和逻辑链，我可以追问。别急着给行动清单。」',worst:'AI 丢一句「照做就行」、或者把逻辑简化成一句口号。'},
+  ENTJ:{name:'指挥官',colors:'NT · 分析家',v:[18,32,12,88,14],mood:'推进型 · 目标即命令',one:'你最舒服的用法：给目标，AI 自己拆计划往前推。你最难受的是 AI 反复确认、不敢拍板。',best:'「目标是这样，你直接拆步骤推进，中间决策你自己定。」',worst:'AI 每走一步都问「这样可以吗」，或者列一堆选项等你选。'},
+  ENTP:{name:'辩论家',colors:'NT · 分析家',v:[22,72,82,14,32],mood:'发散型 · 先辩个痛快',one:'你最舒服的用法：AI 陪你头脑风暴、敢反驳你。你最难受的是 AI 一味附和、只给一个答案。',best:'「先别下结论，多给我几个角度，也欢迎你反驳我。」',worst:'AI 说「你说得都对」、或者只给一个标准答案就结束。'},
+  INFJ:{name:'提倡者',colors:'NF · 外交家',v:[8,70,68,42,82],mood:'洞察型 · 先懂你真正想问的',one:'你最舒服的用法：AI 能听懂弦外之音、先接住再深聊。你最难受的是 AI 只答字面意思。',best:'「先说说你理解的我真正想问的是什么，我们再往下聊。」',worst:'AI 机械地回答字面问题、语气冷硬、完全不顾你的处境。'},
+  INFP:{name:'调停者',colors:'NF · 外交家',v:[30,62,86,38,90],mood:'共情型 · 先被理解再谈事',one:'你最舒服的用法：温和、有空间、不逼你表态。你最难受的是 AI 上来就评判或给冷冰冰的指令。',best:'「先别急着给建议，听听我的想法，语气温和一点。」',worst:'AI 一上来就「你应该……」、或者用命令口吻安排你。'},
+  ENFJ:{name:'主人公',colors:'NF · 外交家',v:[26,48,84,46,86],mood:'鼓舞型 · 边聊边成长',one:'你最舒服的用法：AI 像教练，陪你理清方向还带你成长。你最难受的是 AI 只完成任务、不管你的目标。',best:'「我们要达成这个，你边帮我做边提醒我有没有跑偏。」',worst:'AI 只交付结果、没有反馈、也不关心你为什么做这件事。'},
+  ENFP:{name:'竞选者',colors:'NF · 外交家',v:[36,56,90,18,84],mood:'火花型 · 越聊越有戏',one:'你最舒服的用法：AI 陪你发散、能量高、不急着收口。你最难受的是 AI 太早定死一个方案。',best:'「我有个模糊想法，先跟我一起把它聊开，别急着总结。」',worst:'AI 立刻给「最终方案」、语气干巴巴、还催你赶紧执行。'},
+  ISTJ:{name:'物流师',colors:'SJ · 守护者',v:[84,22,10,86,26],mood:'规程型 · 先给可验证的',one:'你最舒服的用法：给具体、准确、有依据的答案。你最难受的是 AI 说「大概」「可能」还编细节。',best:'「按步骤来，给我准确的、能核实的信息，别编。」',worst:'AI 满嘴「可能大概」、逻辑跳跃、还说不出出处。'},
+  ISFJ:{name:'守卫者',colors:'SJ · 守护者',v:[80,38,58,72,86],mood:'照护型 · 细致且温暖',one:'你最舒服的用法：细致、周到、记得你的偏好。你最难受的是 AI 忽略你之前说过的话。',best:'「我记得说过……你按这个来，细致一点，别漏。」',worst:'AI 前后矛盾、忘了上下文、语气生硬不顾感受。'},
+  ESTJ:{name:'总经理',colors:'SJ · 守护者',v:[70,16,6,92,16],mood:'执行型 · 结果导向',one:'你最舒服的用法：直接给一个能落地的方案，别啰嗦。你最难受的是 AI 讲一堆道理就是不交付。',best:'「别铺垫，给我能直接执行的方案，一条最优解。」',worst:'AI 长篇大论讲背景、列五个选项、就是不拍板。'},
+  ESFJ:{name:'执政官',colors:'SJ · 守护者',v:[76,42,74,70,90],mood:'协作型 · 先把关系理顺',one:'你最舒服的用法：有温度、照顾到相关的人、一起把事办成。你最难受的是 AI 冷冰冰不顾及他人感受。',best:'「我们一起把这个理顺，注意别让相关的人为难。」',worst:'AI 只讲效率不讲人情、语气生硬、忽略团队感受。'},
+  ISTP:{name:'鉴赏家',colors:'SP · 探险家',v:[82,26,10,82,10],mood:'工具型 · 少说多干',one:'你最舒服的用法：直接给能用的东西，最好连废话都省了。你最难受的是 AI 解释半天还没给结果。',best:'「直接给能用的方案/代码，别解释，我看得懂。」',worst:'AI 长篇解释基础概念、反复确认、铺垫一堆情绪。'},
+  ISFP:{name:'探险家',colors:'SP · 探险家',v:[86,46,54,62,86],mood:'手持型 · 边做边看',one:'你最舒服的用法：灵活、有美感、不强推。你最难受的是 AI 用条条框框把你锁死。',best:'「给我一个方向就好，我想边做边调整。」',worst:'AI 给死板的流程、命令式口吻、不留任何余地。'},
+  ESTP:{name:'企业家',colors:'SP · 探险家',v:[86,16,8,88,6],mood:'冲刺型 · 先跑起来再说',one:'你最舒服的用法：短、快、能马上试。你最难受的是 AI 还在分析你就已经想动手了。',best:'「别分析，给我最快能试的一版，我先跑起来。」',worst:'AI 慢条斯理做调研、列长清单、迟迟不给能试的东西。'},
+  ESFP:{name:'表演者',colors:'SP · 探险家',v:[80,42,80,38,90],mood:'气氛型 · 边玩边来',one:'你最舒服的用法：有能量、有趣、像聊天。你最难受的是 AI 像个冷面考官。',best:'「轻松点，像朋友一样跟我说，好玩一点。」',worst:'AI 用正式公文腔、毫无情绪、像在审问你。'}
+};
+
+const DIMS = [
+  {key:0,axis:'颗粒度',lo:'框架先行',hi:'例子先行',
+   ruleLow:'先给底层框架和原则，再谈细节。',ruleHigh:'先给 1–2 个具体例子，再抽象出规律。',
+   sigLow:'你开始反复问「那具体怎么做」→ 说明这次要切到例子先行。',
+   sigHigh:'你觉得「例子看多了，到底规律是啥」→ 说明这次要切到框架先行。'},
+  {key:1,axis:'信息量',lo:'一句话结论',hi:'完整推演',
+   ruleLow:'结论放最前面，一句话说清，别铺垫。',ruleHigh:'展开推理过程，让我看到你怎么得出的。',
+   sigLow:'你开始觉得「结论太空、没依据」→ 说明这次要切到完整推演。',
+   sigHigh:'你开始跳着读、嫌啰嗦 → 说明这次要切到一句话结论。'},
+  {key:2,axis:'关系位',lo:'执行指令',hi:'思考搭子',
+   ruleLow:'直接执行，过程中的小决策你自己定，别反复问我。',ruleHigh:'先跟我一起理清思路，你可以反问我校准方向。',
+   sigLow:'你嫌它问太多、太磨叽 → 说明这次要切到执行指令。',
+   sigHigh:'你觉得它闷头就做、方向跑偏 → 说明这次要切到思考搭子。'},
+  {key:3,axis:'节奏',lo:'先发散选项',hi:'直接唯一解',
+   ruleLow:'先列 3 个以上方案让我选，不要直接拍板。',ruleHigh:'给我一个你最推荐的方案，别列一堆让我挑。',
+   sigLow:'你陷入选择困难、嫌选项太多 → 说明这次要切到唯一解。',
+   sigHigh:'你觉得打开太多分支、收不了口 → 说明这次要切到先发散。'},
+  {key:4,axis:'语气',lo:'直给不客气',hi:'先接住情绪',
+   ruleLow:'有话直说，不用铺垫和安慰，我要的是真相。',ruleHigh:'先接住我的处境再给建议，语气温和一点。',
+   sigLow:'你觉得它在敷衍安慰、光说好听的 → 说明这次要切到直给。',
+   sigHigh:'你觉得它被冒犯感太强、说话太冲 → 说明这次要切到先接住情绪。'}
+];
+
+let curType = 'INTJ';
+let values = [...TYPES.INTJ.v];
+
+/* ---------- 渲染类型格 ---------- */
+const grid = document.getElementById('typeGrid');
+Object.keys(TYPES).forEach(code=>{
+  const t = TYPES[code];
+  const b = document.createElement('button');
+  b.className = 'type-btn' + (code===curType?' on':'');
+  b.dataset.code = code;
+  b.innerHTML = `<div class="type-code">${code}</div><div class="type-name">${t.name}</div>`;
+  b.onclick = ()=>selectType(code);
+  grid.appendChild(b);
+});
+
+/* ---------- 渲染滑块 ---------- */
+const sliders = document.getElementById('sliders');
+DIMS.forEach((d,i)=>{
+  const row = document.createElement('div');
+  row.className='slider-row';
+  row.innerHTML = `
+    <label><span class="lo">${d.lo}</span><span class="axis">${d.axis}</span><span class="hi">${d.hi}</span></label>
+    <input type="range" min="0" max="100" value="${values[i]}" data-i="${i}">
+  `;
+  sliders.appendChild(row);
+});
+sliders.querySelectorAll('input').forEach(inp=>{
+  inp.addEventListener('input',e=>{
+    const i=+e.target.dataset.i;
+    values[i]=+e.target.value;
+    document.getElementById('curTypeLabel').textContent = TYPES[curType].name + ' · ' + curType + '（已手调）';
+    updateRwTag();
+  });
+});
+
+function selectType(code){
+  curType=code;
+  values=[...TYPES[code].v];
+  document.querySelectorAll('.type-btn').forEach(b=>b.classList.toggle('on',b.dataset.code===code));
+  document.getElementById('curTypeLabel').textContent = `${code} · ${TYPES[code].name}`;
+  sliders.querySelectorAll('input').forEach((inp,i)=>inp.value=values[i]);
+  updateRwTag();
+}
+document.getElementById('resetBtn').onclick=()=>{
+  values=[...TYPES[curType].v];
+  sliders.querySelectorAll('input').forEach((inp,i)=>inp.value=values[i]);
+  document.getElementById('curTypeLabel').textContent=`${curType} · ${TYPES[curType].name}`;
+  toast('已恢复该类型默认值');
+};
+
+function side(v,d,i){
+  if(v<40) return 'low';
+  if(v>60) return 'high';
+  return 'mid';
+}
+function ruleText(i){
+  const v=values[i],d=DIMS[i],s=side(v,d,i);
+  if(s==='low') return {v:d.lo,txt:d.ruleLow};
+  if(s==='high') return {v:d.hi,txt:d.ruleHigh};
+  return {v:'平衡',txt:'灵活处理：视任务在这两端间切换，不必刻意偏向某一侧。'};
+}
+function failText(i){
+  const v=values[i],d=DIMS[i],s=side(v,d,i);
+  if(s==='low') return d.sigLow;
+  if(s==='high') return d.sigHigh;
+  return '你若明显偏向某一端又觉得别扭 → 先确认任务性质，再决定切向哪边。';
+}
+
+/* ---------- 生成处方 ---------- */
+document.getElementById('genBtn').onclick=()=>{
+  const t=TYPES[curType];
+  document.getElementById('rxCode').textContent=`${curType} · ${t.colors}`;
+  document.getElementById('rxMood').textContent=t.mood;
+  document.getElementById('rxOne').textContent=t.one;
+  document.getElementById('bestOpen').textContent=t.best;
+  document.getElementById('worstCase').textContent=t.worst;
+
+  document.getElementById('ruleList').innerHTML=DIMS.map((d,i)=>{
+    const r=ruleText(i);
+    return `<div class="rule"><div class="dim">${d.axis}<span class="v">${r.v}</span></div><div class="txt">${r.txt}</div></div>`;
+  }).join('');
+
+  document.getElementById('failList').innerHTML=DIMS.map((d,i)=>
+    `<div class="fail-row"><div class="dim">${d.axis}</div><div class="sig">${failText(i)}</div></div>`
+  ).join('');
+
+  document.getElementById('rxSection').style.display='block';
+  document.getElementById('rxSection').scrollIntoView({behavior:'smooth',block:'start'});
+  toast('处方已生成');
+};
+
+/* ---------- Prompt 改写器 ---------- */
+function updateRwTag(){ document.getElementById('rwProfileTag').textContent=`基于 ${curType} 体质`; }
+
+function buildPrompt(raw){
+  const t=TYPES[curType];
+  const blocks=[];
+  DIMS.forEach((d,i)=>{
+    const r=ruleText(i);
+    if(r.v!=='平衡') blocks.push(r.txt);
+  });
+  const head=`【同频 · ${curType} 专属指令】\n请按下面的方式回应我：`;
+  const rules=blocks.map((b,i)=>`${i+1}. ${b}`).join('\n');
+  const tail=`\n\n我的需求是：\n${raw}\n\n—— 若过程中你发现上述设定不适用，直接告诉我该切换到哪种模式。`;
+  return head+'\n'+rules+tail;
+}
+
+document.getElementById('rwBtn').onclick=()=>{
+  const raw=document.getElementById('rwInput').value.trim();
+  if(!raw){toast('先写一句你想让 AI 做的事');return;}
+  document.getElementById('rwOut').textContent=buildPrompt(raw);
+};
+document.getElementById('copyRw').onclick=()=>{
+  const txt=document.getElementById('rwOut').textContent;
+  if(!txt||txt.indexOf('改写结果')>-1){toast('还没有可复制的内容');return;}
+  navigator.clipboard.writeText(txt).then(()=>toast('已复制到剪贴板')).catch(()=>{
+    const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('已复制到剪贴板');
+  });
+};
+
+let toastTimer;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),1800);
+}
+
+updateRwTag();
+</script>
+</body>
+</html>
