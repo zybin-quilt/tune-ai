@@ -6,6 +6,10 @@
 
 16 型人格的 **AI 使用体质处方** —— 一个反向的 MBTI × AI 实验。
 
+> **在线体验（点这里直接用）：**
+> ### https://zybin-quilt.github.io/tune-ai/
+> 不用安装、不用下载，浏览器打开就能玩。
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-4fd1c5.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Web%20%2B%20Agent%20Skill-a78bfa.svg)](skill-package/)
 [![No dependencies](https://img.shields.io/badge/dependencies-zero-f6ad55.svg)](index.html)
@@ -82,12 +86,16 @@ MBTI 的四字母把人切成两端，学术界对此批评不断。同频把它
 
 ## 快速开始
 
-### 方式 A：打开网页（零安装）
+### 方式 A：在线体验（推荐，零安装）
 
-直接用浏览器打开 [`index.html`](index.html)。单文件、零依赖、可离线。
+**打开这个链接直接用：** https://zybin-quilt.github.io/tune-ai/
 
 - 选一个类型 → 拖动五个维度微调 → 点「生成我的使用处方」
 - 在 Prompt 改写器里输入你想做的事 → 复制生成的指令
+
+> **注意**：在 GitHub 仓库里点 `index.html` 会显示一堆代码，那是**源码查看页**，不是产品页面。产品网页请访问上面的 Pages 链接。
+
+想本地离线用？把仓库下载下来，双击 `index.html`（单文件、零依赖）即可。
 
 ### 方式 B：装成 Agent Skill（让 AI 自动适配你）
 
